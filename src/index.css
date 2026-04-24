@@ -1,0 +1,251 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --breakpoint-xl: 90rem;
+
+  /* Primitives */
+  --color-neutral-50: #ffffff;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #050505;
+  --color-stone-950: #0c0a09;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-950: #450a0a;
+  --color-orange-50: #fef7ec;
+  --color-orange-100: #fdebd8;
+  --color-orange-200: #fbd3a7;
+  --color-orange-400: #fc9745;
+  --color-orange-500: #ff7214;
+  --color-orange-600: #eb4e00;
+  --color-emerald-600: #059669;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-fuchsia-600: #c026d3;
+  --color-pink-400: #f472b6;
+  --color-pink-500: #ec4899;
+  --color-rose-400: #fb7185;
+
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-3: 6px;
+  --radius-4: 8px;
+  --radius-5: 12px;
+  --radius-6: 16px;
+  --radius-7: 24px;
+  --radius-8: 32px;
+  --radius-circle: 999px;
+  --border-0: 0;
+  --border-1: 1px;
+  --border-2: 2px;
+  --border-3: 4px;
+
+  /* Semantic tokens (dark mode defaults for this app) */
+  --color-icon-background-primary: var(--color-neutral-50);
+  --color-icon-background-subtle: rgba(255, 255, 255, 0.6);
+  --color-icon-background-primary-hover: var(--color-neutral-100);
+  --color-text-primary-default: var(--color-neutral-50);
+  --color-text-primary-invert: var(--color-neutral-900);
+  --color-text-label: rgba(255, 255, 255, 0.6);
+  --color-text-subtle: rgba(255, 255, 255, 0.4);
+  --color-text-placeholder: var(--color-neutral-600);
+  --color-text-danger: var(--color-red-600);
+  --color-text-link: var(--color-blue-600);
+  --color-button-primary-text: var(--color-text-primary-invert);
+  --color-button-primary-background-fill: var(--color-neutral-50);
+  --color-button-primary-background-fill-hover: var(--color-neutral-100);
+  --color-button-primary-border-stroke-hover: var(--color-neutral-800);
+  --color-button-label-text: var(--color-text-label);
+  --color-button-label-text-hover: var(--color-text-primary-default);
+  --color-button-link-default-text: var(--color-text-link);
+  --color-button-tertiary-text: rgba(255, 255, 255, 0.6);
+  --color-button-tertiary-text-hover: #ffffff;
+  --color-surface-border-subtle: rgba(255, 255, 255, 0.2);
+  --color-surface-border-muted: rgba(255, 255, 255, 0.1);
+  --color-surface-container-containers: rgba(255, 255, 255, 0.08);
+  --color-surface-container-card: rgba(255, 255, 255, 0.06);
+  --color-surface-container-foreground: rgba(23, 23, 23, 0.6);
+  --radius-button-primary-radius: var(--radius-circle);
+  --border-width-button-primary-border-stroke-thin-hover: var(--border-2);
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  margin: 0;
+  background: #050505;
+  color: var(--color-text-primary-default);
+}
+
+#root {
+  width: 100%;
+}
+
+/* Typography utilities */
+@utility web-headline {
+  font-family: "Inter", sans-serif;
+  font-size: 16px !important;
+  font-style: normal;
+  font-weight: 600 !important;
+  line-height: 24px !important;
+  letter-spacing: 0;
+}
+
+@utility web-subheadline {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+}
+
+@utility web-title-1 {
+  font-family: "Inter", sans-serif;
+  font-size: 28px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.02em;
+}
+
+@utility web-title-2 {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: 0;
+}
+
+@utility web-title-3 {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+@utility web-body {
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+@utility web-caption {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+@utility web-callout {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+}
+
+@utility web-display-1 {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 48px;
+  line-height: 58px;
+  letter-spacing: -0.04em;
+}
+
+@utility web-display-2 {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 60px;
+  line-height: 60px;
+  letter-spacing: -0.04em;
+}
+
+@utility mobile-body {
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+@utility mobile-caption {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+@utility mobile-title-2 {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+@utility mobile-title-3 {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+@utility mobile-display-1 {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 32px;
+  line-height: 38px;
+}
+
+@utility mobile-headline {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+@utility mobile-subheadline {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+}
+
+@utility mobile-callout {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+}
